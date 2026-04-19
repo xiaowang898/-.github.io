@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>甘肃盛邦平泰钢结构工程有限公司 | 专业钢结构智造服务商</title>
+    <!-- 引入 Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- 使用现代柔和的 reset 风格 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'PingFang SC', '微软雅黑', 'Helvetica Neue', sans-serif;
+            background-color: #ffffff;
+            color: #1e2a3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* 工业风主色调：深灰蓝 + 钢橙色点缀 */
+        :root {
+            --primary-dark: #0b2b3b;
+            --primary-steel: #2c4b5c;
+            --accent-orange: #e87c2e;
+            --accent-orange-dark: #c95f1a;
+            --gray-bg: #f5f7fa;
+            --gray-light: #e9edf2;
+            --text-dark: #1f2e3a;
+            --text-muted: #5a6e7c;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 通用容器 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 头部导航 */
+        .navbar {
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(0px);
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-steel) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.75rem;
+            color: var(--accent-orange);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: color 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-orange);
+        }
+
+        .contact-btn {
+            background: var(--accent-orange);
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 32px;
+            transition: background 0.2s;
+        }
+
+        .contact-btn:hover {
+            background: var(--accent-orange-dark);
+            color: white;
+        }
+
+        /* Hero 主视觉区 */
+        .hero {
+            background: linear-gradient(105deg, #f8fafc 0%, #eef2f5 100%);
+            padding: 80px 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(232, 124, 46, 0.12);
+            color: var(--accent-orange);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .hero-highlight {
+            color: var(--accent-orange);
+            border-bottom: 3px solid var(--accent-orange);
+            display: inline-block;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin: 24px 0;
+            max-width: 560px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin: 32px 0;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-steel);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent-orange);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-orange-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(232, 124, 46, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-steel);
+            color: var(--primary-steel);
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-steel);
+            color: white;
+        }
+
+        .hero-image {
+            flex: 1;
+            background: url('https://placehold.co/600x400/2c4b5c/ffffff?text=Steel+Structure+Factory') center/cover no-repeat;
+            min-height: 320px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-md);
+            background-image: linear-gradient(45deg, #2c4b5c 0%, #1f3e4c 100%), url('https://placehold.co/600x400');
+            background-blend-mode: overlay;
+            background-size: cover;
+            position: relative;
+        }
+
+        /* 公司简介 + 业务范围 */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--primary-dark);
+        }
+
+        .section-sub {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 48px;
+        }
+
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1.2;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1rem;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .info-list {
+            list-style: none;
+            margin: 24px 0;
+        }
+
+        .info-list li {
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-list i {
+            color: var(--accent-orange);
+            width: 24px;
+            font-size: 1.2rem;
+        }
+
+        .about-stats {
+            flex: 0.8;
+            background: var(--gray-bg);
+            padding: 32px;
+            border-radius: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 32px;
+            margin-top: 24px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 32px 24px;
+            transition: 0.25s ease;
+            border: 1px solid var(--gray-light);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-orange);
+        }
+
+        .service-icon {
+            font-size: 2.8rem;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        /* 工作内容 / 工艺流程 */
+        .process-bg {
+            background: var(--gray-bg);
+        }
+
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .step {
+            background: white;
+            border-radius: 32px;
+            padding: 28px 20px;
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border-bottom: 3px solid var(--accent-orange);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-steel);
+            color: white;
+            font-weight: bold;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            margin: 0 auto 20px;
+        }
+
+        /* 地点 + 工厂展示 */
+        .location-card {
+            background: var(--white);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .location-map {
+            flex: 1;
+            background: #d9e2ec;
+            min-height: 300px;
+            background-image: url('https://placehold.co/600x400/2c4b5c/ffffff?text=Map+-+Lanzhou+Yongdeng');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .location-details {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .location-details i {
+            color: var(--accent-orange);
+            margin-right: 12px;
+            width: 28px;
+        }
+
+        .contact-info {
+            margin-top: 24px;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: var(--primary-dark);
+            color: #cddfe7;
+            padding: 48px 0 24px;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .footer-links a {
+            color: #cddfe7;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .hero-grid {
+                flex-direction: column;
+            }
+            .container {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>盛邦平泰钢构</h1>
+                <p>品质铸就脊梁 · 匠心构建未来</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">首页</a></li>
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#services">业务范围</a></li>
+                <li><a href="#process">工作内容</a></li>
+                <li><a href="#location">加工基地</a></li>
+                <li><a href="#contact" class="contact-btn">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero 主视觉区 -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-hard-hat"></i> 甘肃 · 兰州 · 钢结构专业承包商</span>
+                <h1>智造钢铁骨骼<br>赋能西部建设<span class="hero-highlight">.</span></h1>
+                <p class="hero-desc">甘肃盛邦平泰钢结构工程有限公司——集设计、制造、安装于一体，为工业厂房、物流仓储、多高层建筑提供全套钢结构解决方案。</p>
+                <div class="hero-stats">
+                    <div class="stat-item"><h3>2019</h3><p>公司成立</p></div>
+                    <div class="stat-item"><h3>1000万</h3><p>注册资本</p></div>
+                    <div class="stat-item"><h3>50+</h3><p>专业团队</p></div>
+                </div>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn-primary"><i class="fas fa-phone-alt"></i> 获取报价</a>
+                    <a href="#services" class="btn-outline">业务领域 <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="hero-image" style="background-image: linear-gradient(135deg, rgba(44,75,92,0.7), rgba(11,43,59,0.5)), url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+                <!-- 背景图片示意钢结构工厂 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 公司简介 + 核心业务 (关于我们) -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title">关于盛邦平泰</div>
+            <div class="section-sub">扎根陇原大地，专注钢结构工程领域，以匠心品质赢得信赖</div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><strong>甘肃盛邦平泰钢结构工程有限公司</strong> 成立于2019年，总部位于甘肃省兰州市，是一家集钢结构设计、制造加工、施工安装及技术服务于一体的现代化企业。公司持有专业资质，注册资金1000万元，坐落于兰州永登县树屏镇金鹏物流园三期及崖头村五社工业区，拥有完备的重钢、轻钢生产线。</p>
+                    <p>公司以“诚信务实、精益求精”为宗旨，先后承接省内外工业厂房、物流仓库、桥梁附属钢构、大跨度结构等多项工程。凭借严谨的品控体系及经验丰富的技术团队，我们致力于成为西部领先的钢结构综合服务商。</p>
+                    <ul class="info-list">
+                        <li><i class="fas fa-check-circle"></i> 质量管理体系认证 · 安全生产标准化</li>
+                        <li><i class="fas fa-check-circle"></i> 年产钢构能力超万吨，月产能达800吨以上</li>
+                        <li><i class="fas fa-check-circle"></i> 先进设备: 数控下料线、组立机、门焊机、矫正机、抛丸机</li>
+                    </ul>
+                </div>
+                <div class="about-stats">
+                    <i class="fas fa-building" style="font-size: 2rem; color: var(--accent-orange); margin-bottom: 16px; display: inline-block;"></i>
+                    <h3>加工实力</h3>
+                    <p>✔ 生产车间占地6000㎡+<br>✔ 10吨-20吨起重能力<br>✔ 专业焊工、铆工团队持证上岗<br>✔ 24小时响应服务机制</p>
+                    <hr style="margin: 20px 0; border-color: #dee2e6;">
+                    <div><i class="fas fa-map-marker-alt"></i> 永登县树屏镇金鹏物流园三期</div>
+                    <div style="margin-top: 10px;"><i class="fas fa-envelope"></i> 业务覆盖甘肃、青海、宁夏、陕西</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 业务范围 -->
+    <section id="services" class="section" style="background: #fefcf9;">
+        <div class="container">
+            <div class="section-title">核心业务范围</div>
+            <div class="section-sub">提供一站式钢结构工程服务，从蓝图到落地全程把控</div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-drafting-compass"></i></div>
+                    <h3>钢结构深化设计</h3>
+                    <p>Tekla / PKPM 三维建模，优化节点，提供精准深化图纸及工程量清单。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-industry"></i></div>
+                    <h3>钢结构加工制造</h3>
+                    <p>H型钢、箱型柱、十字柱、管桁架、异形构件专业加工，抛丸除锈，防腐喷涂。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-truck-ramp-box"></i></div>
+                    <h3>施工安装总包</h3>
+                    <p>工业厂房、物流仓库、多层框架、网架桁架安装，拥有专业吊装及施工队伍。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-bridge"></i></div>
+                    <h3>桥梁钢结构及非标</h3>
+                    <p>市政钢箱梁、钢混组合梁、异形景观桥及大型非标设备金属结构制造。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-helmet-safety"></i></div>
+                    <h3>维护体系配套</h3>
+                    <p>彩钢板、楼承板、C/Z型钢、天沟、通风器一站式配供，围护系统安装。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-charging-station"></i></div>
+                    <h3>钢结构加固改造</h3>
+                    <p>既有建筑检测评估、加固设计、加层改造，提升结构安全性能。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作内容 + 核心工序流程 -->
+    <section id="process" class="section process-bg">
+        <div class="container">
+            <div class="section-title">我们的工作内容 · 匠心工艺</div>
+            <div class="section-sub">从原材料到成品，每一道工序严格把控，打造高质量钢构产品</div>
+            <div class="process-steps">
+                <div class="step"><div class="step-number">1</div><h4>图纸深化</h4><p>专业拆图、提料，BIM碰撞检查</p></div>
+                <div class="step"><div class="step-number">2</div><h4>数控下料</h4><p>等离子/火焰切割，精准下料</p></div>
+                <div class="step"><div class="step-number">3</div><h4>组立 · 埋弧焊</h4><p>自动组立机，门式埋弧焊接</p></div>
+                <div class="step"><div class="step-number">4</div><h4>矫正 · 装配</h4><p>翼缘矫正，筋板加劲肋组装</p></div>
+                <div class="step"><div class="step-number">5</div><h4>抛丸除锈 · 涂装</h4><p>Sa2.5级抛丸，环氧富锌底漆</p></div>
+                <div class="step"><div class="step-number">6</div><h4>检验 · 发运</h4><p>焊缝探伤，尺寸验收，物流配送</p></div>
+            </div>
+            <div style="text-align: center; margin-top: 48px;">
+                <p style="background: white; display: inline-block; padding: 12px 28px; border-radius: 40px; font-weight: 500;"><i class="fas fa-hard-hat"></i> 月加工能力800吨+ · 承接轻重钢及非标订单 · 加急订单快速排产</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 加工基地 + 地理位置 -->
+    <section id="location" class="section">
+        <div class="container">
+            <div class="section-title">加工基地 & 地理位置</div>
+            <div class="section-sub">位于兰州市永登县树屏镇金鹏物流园三期，交通便利，辐射西北</div>
+            <div class="location-card">
+                <div class="location-map" style="background-image: linear-gradient(115deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover;"></div>
+                <div class="location-details">
+                    <h3><i class="fas fa-factory"></i> 甘肃盛邦平泰钢结构加工中心</h3>
+                    <p><i class="fas fa-location-dot"></i> <strong>地址：</strong>甘肃省兰州市永登县树屏镇崖头村五社 / 金鹏物流园三期钢结构基地</p>
+                    <p><i class="fas fa-phone"></i> 业务咨询：0931-****** / 王经理 138****3220</p>
+                    <p><i class="fas fa-clock"></i> 生产时间：周一至周日 8:00-18:00 (加急可24小时轮班)</p>
+                    <p><i class="fas fa-train"></i> 交通优势：紧邻兰州西固区及京藏高速，距离市区30分钟车程，大型运输车辆畅通无阻。</p>
+                    <div class="contact-info">
+                        <a href="#contact" class="btn-primary" style="padding: 8px 24px;"><i class="fas fa-map-pin"></i> 预约来访考察</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 优势 + 为什么选择我们 -->
+    <section class="section" style="background: var(--gray-bg);">
+        <div class="container">
+            <div class="section-title">盛邦平泰核心优势</div>
+            <div class="service-grid" style="margin-top: 20px;">
+                <div class="service-card" style="text-align: left;"><i class="fas fa-gauge-high service-icon"></i><h3>高效响应</h3><p>一对一项目经理，售前技术支持到售后，24小时快速报价，图纸确认后快速排产。</p></div>
+                <div class="service-card" style="text-align: left;"><i class="fas fa-microchip service-icon"></i><h3>精工设备</h3><p>配备数控切割机、组立机、龙门焊、矫正机、抛丸清理机，保证构件精度与外观。</p></div>
+                <div class="service-card" style="text-align: left;"><i class="fas fa-users service-icon"></i><h3>专业团队</h3><p>焊工持证、探伤人员资质齐全，严格依照GB50205标准执行全流程质检。</p></div>
+                <div class="service-card" style="text-align: left;"><i class="fas fa-truck service-icon"></i><h3>物流配套</h3><p>长期合作大件运输车队，可保证构件及时发往甘青宁及周边地区施工现场。</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系表单 & 页脚区域 -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <h3>甘肃盛邦平泰钢结构工程有限公司</h3>
+                    <p style="margin-top: 8px;">匠心铸钢构 · 品质赢未来</p>
+                    <p style="margin-top: 16px;"><i class="fas fa-map-marker-alt"></i> 兰州 · 永登树屏镇金鹏物流园三期</p>
+                    <p><i class="fas fa-envelope"></i> 邮箱：shengbangpingtai@steel.com</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <a href="#about">关于公司</a>
+                    <a href="#services">业务领域</a>
+                    <a href="#process">加工流程</a>
+                    <a href="#location">厂区位置</a>
+                </div>
+                <div class="footer-links">
+                    <h4>业务咨询</h4>
+                    <a href="tel:0931XXXXXXX"><i class="fas fa-phone-alt"></i> 0931-******</a>
+                    <p>手机：139****6789 (张经理)</p>
+                    <p>微信同号，欢迎垂询合作</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 甘肃盛邦平泰钢结构工程有限公司 | 版权所有 | 网站内业务范围真实有效，钢结构加工一级品质保障</p>
+                <p>地址：甘肃省兰州市永登县树屏镇崖头村五社 | 蜀ICP备备****号</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 简单平滑滚动 -->
+    <script>
+        document.querySelectorAll('.nav-links a, .btn-primary, .btn-outline').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const hash = this.getAttribute('href');
+                if(hash && hash.startsWith('#') && hash !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(hash);
+                    if(target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
